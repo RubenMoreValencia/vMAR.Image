@@ -1,0 +1,10 @@
+build*/
+stage/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+deps/
+evidence*/
+*.vmar
+*.vmei

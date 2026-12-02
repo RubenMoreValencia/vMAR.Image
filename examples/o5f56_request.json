@@ -1,0 +1,204 @@
+{
+  "budget": 3,
+  "alternatives": [
+    {
+      "id": "sin_v_r2",
+      "target": [
+        "natural_rgb_ablate_3",
+        128,
+        2
+      ],
+      "lambda": 0.7199179210697386
+    },
+    {
+      "id": "rgb_r1",
+      "target": [
+        "natural_rgb_normalized_full",
+        128,
+        1
+      ],
+      "lambda": 0.6930448766415436
+    },
+    {
+      "id": "rgb_r2",
+      "target": [
+        "natural_rgb_normalized_full",
+        128,
+        2
+      ],
+      "lambda": 0.6938854804022165
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "natural_rgb_ablate_3",
+      "trajectories": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                0
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                1
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                2
+              ],
+              "policy": null
+            }
+          ]
+        },
+        {
+          "id": "alternative",
+          "steps": [
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                0
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                1
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_ablate_3",
+                128,
+                2
+              ],
+              "policy": "sin_v_r2"
+            }
+          ]
+        }
+      ],
+      "objectives": [
+        [
+          "final.correct_coverage",
+          "max"
+        ],
+        [
+          "final.selective_accuracy",
+          "max"
+        ],
+        [
+          "mean.strict_rejection",
+          "max"
+        ]
+      ],
+      "constraints": {
+        "final.false_accept": {
+          "max": 0
+        },
+        "final.wrong_known": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "natural_rgb_normalized_full",
+      "trajectories": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                0
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                1
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                2
+              ],
+              "policy": null
+            }
+          ]
+        },
+        {
+          "id": "alternative",
+          "steps": [
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                0
+              ],
+              "policy": null
+            },
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                1
+              ],
+              "policy": "rgb_r1"
+            },
+            {
+              "target": [
+                "natural_rgb_normalized_full",
+                128,
+                2
+              ],
+              "policy": "rgb_r2"
+            }
+          ]
+        }
+      ],
+      "objectives": [
+        [
+          "final.correct_coverage",
+          "max"
+        ],
+        [
+          "final.selective_accuracy",
+          "max"
+        ],
+        [
+          "mean.strict_rejection",
+          "max"
+        ]
+      ],
+      "constraints": {
+        "final.false_accept": {
+          "max": 0
+        },
+        "final.wrong_known": {
+          "max": 0
+        }
+      }
+    }
+  ]
+}

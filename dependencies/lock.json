@@ -1,0 +1,16 @@
+{
+  "vMAR.Prototypes": {
+    "version": "0.3.5",
+    "archive": "vMAR.Prototypes-0.3.5.zip",
+    "sha256": "09df637cde2836bb6d417060f52189c95ac9a042cad7c967ed10c6bc1871fa37",
+    "files": 74,
+    "origin": "IMG-F4.2-R2-O.5-F56 validated candidate, unchanged source snapshot"
+  },
+  "vMAR.ML": {
+    "version": "0.1.0",
+    "archive": "vMAR.ML-0.1.0.zip",
+    "sha256": "97adbb755e36629c91e32ebd18e1699203f1f355362529e9dcc366f67b296b22",
+    "files": 144,
+    "origin": "IMG-F4.2-R2-O.5-F56 validated candidate, unchanged source snapshot"
+  }
+}

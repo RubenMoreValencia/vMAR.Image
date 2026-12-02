@@ -1,0 +1,3 @@
+# Registro de cierre exploratorio O.2
+
+Según el registro macOS y la auditoría precedente del proyecto: 14 semillas reproducidas, 72 nuevos intentos, 258 resultados, 0 no elegibles, 28 orígenes finales excluidos. La configuración mixta `o2_0073` (T=.5, qs=qm=.25, qr=.9, lambda=.7375) obtuvo en 16/32/128, respectivamente: CC 11/18, 10/18, 12/18; RN 9/10, 9/10, 8/10; FA 0/10, 1/10, 1/10; ES 11/11, 10/11, 12/13. La alternativa `o2_0058` en 32 obtuvo CC 11/18, RN 9/10, FA 1/10 y ES 11/12. `o2_0041` se conserva como alternativa de mayor cobertura. Estos valores se contrastan con los archivos originales en O.3; no constituyen validación independiente. O.2 queda cerrado dentro de su alcance de desarrollo, sin alterar los archivos ni sus decisiones.

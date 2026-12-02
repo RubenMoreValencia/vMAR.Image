@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(vmar_image_public_consumer LANGUAGES C)
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+find_package(vmar_image 0.4.12 CONFIG REQUIRED)
+# ML 0.1.0 exports targets but not a package config. Use its installed archive.
+find_path(VMAR_ML_INCLUDE_DIR vmar_ml/metrics.h REQUIRED)
+find_library(VMAR_ML_ARCHIVE NAMES libvmar_ml.a REQUIRED)
+add_executable(recognize_and_observe recognize_and_observe.c)
+target_include_directories(recognize_and_observe PRIVATE "${VMAR_ML_INCLUDE_DIR}")
+target_link_libraries(recognize_and_observe PRIVATE vmar_image::image "${VMAR_ML_ARCHIVE}")

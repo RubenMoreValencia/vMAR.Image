@@ -1,0 +1,8 @@
+{
+  "budget": 3,
+  "lambdas": [],
+  "include_interval_midpoint": true,
+  "boundary_tolerance": 0.01,
+  "objectives": [["correct_coverage", "max"], ["false_accept", "min"], ["wrong_known", "min"], ["strict_rejection", "max"]],
+  "constraints": {"false_accept": {"max": 0}, "wrong_known": {"max": 0}}
+}

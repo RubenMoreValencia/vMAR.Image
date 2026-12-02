@@ -1,0 +1,16 @@
+name: vMAR.Image release gate
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      CC: clang
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pinned dependencies, C23, Python and installed consumers
+        run: sh scripts/validate_release.sh

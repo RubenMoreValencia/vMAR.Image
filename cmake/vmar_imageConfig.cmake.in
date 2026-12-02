@@ -1,0 +1,6 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(vmar_prototypes 0.3.5 CONFIG REQUIRED)
+find_dependency(ZLIB REQUIRED)
+include("${CMAKE_CURRENT_LIST_DIR}/vmar_imageTargets.cmake")
+check_required_components(vmar_image)

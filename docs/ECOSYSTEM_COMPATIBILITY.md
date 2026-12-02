@@ -1,0 +1,5 @@
+# Ecosystem compatibility — 2026-12-02
+
+Image 0.4.12 requires Prototypes 0.3.5; ML 0.1.0 is optional for Image core and used by the integrated observation examples. The exact O.5-F56 archives in `dependencies/` remain frozen with their SHA-256 values. Standalone Prototypes 0.3.5 has the same native sources/headers with updated packaging and historical records. Standalone ML 0.1.0 has the same native sources, headers and scientific banks; Python 0.1.0.dev2 fixes loading versioned Linux shared objects, and integration documentation is refreshed. Image uses the native library directly and its frozen dependency archive stays unchanged. Neither engine depends on Image. No new numerical phase or version bump.
+
+Remote Prototypes `main` declared 0.3.2; its checkpoint API was missing. Remote ML source/header/Python/test trees matched the pinned 0.1.0 sources. Publish Prototypes 0.3.5, synchronize ML documentation and publish Image 0.4.12. Preserve remote history and existing tags. Use the pinned archives for exact reproducible builds or separately installed engines via CMAKE_PREFIX_PATH.

@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.21)
+project(vmar_image_external_consumer LANGUAGES C)
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+find_package(vmar_image 0.1.0 CONFIG REQUIRED)
+add_executable(vmar_image_external_consumer ../img3232_prototypes.c)
+target_link_libraries(vmar_image_external_consumer PRIVATE vmar_image::image)
+
+add_executable(vmar_image_persistence_consumer ../consumer_persistence.c)
+target_link_libraries(vmar_image_persistence_consumer PRIVATE vmar_image::image)
