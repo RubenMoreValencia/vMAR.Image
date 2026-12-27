@@ -1,3 +1,7 @@
+# 0.5.0 candidata local S01–S09
+
+Vistas RGB/BGR, resize, lotes, memoria temporal, adaptadores opcionales MLP y ADTR, consumidores de integración y validación reproducible.
+
 # Changelog
 
 ## 0.4.12 — O.5 stable functional release (2026-12-02)

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(vMAR_Image VERSION 0.4.12 LANGUAGES C)
+project(vMAR_Image VERSION 0.5.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CTest)
@@ -18,7 +18,7 @@ option(VMAR_IMAGE_BUILD_SHARED "Build optional shared library for parity tools" 
 find_package(vmar_prototypes 0.3.5 CONFIG REQUIRED)
 find_package(ZLIB REQUIRED) # PNG/DEFLATE transport; never a learning engine.
 
-set(VMAR_IMAGE_SOURCES src/features3232.c src/png3232.c src/dataset3232.c src/evaluation.c src/decision3232.c src/features_multi.c src/png_multi.c src/exploration.c src/persistence.c src/interpretation.c)
+set(VMAR_IMAGE_SOURCES src/stream.c src/features3232.c src/png3232.c src/dataset3232.c src/evaluation.c src/decision3232.c src/features_multi.c src/png_multi.c src/exploration.c src/persistence.c src/interpretation.c)
 add_library(vmar_image STATIC ${VMAR_IMAGE_SOURCES})
 add_library(vmar_image::image ALIAS vmar_image)
 set_target_properties(vmar_image PROPERTIES EXPORT_NAME image)
@@ -185,3 +185,65 @@ install(DIRECTORY docs/ DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/vmar_image/docs
 install(FILES CHANGELOG.md CITATION.cff DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/vmar_image)
 install(FILES examples/public/CMakeLists.txt examples/public/recognize_and_observe.c examples/public/use_policy_library.py
   DESTINATION ${CMAKE_INSTALL_DATADIR}/vmar_image/examples)
+
+# Optional frozen MLP projection. Keeps the visual core independent of MLP.
+option(VMAR_IMAGE_BUILD_MLP_ADAPTER "Build optional MLP projection adapter" OFF)
+if(VMAR_IMAGE_BUILD_MLP_ADAPTER)
+  find_path(VMAR_MLP_INCLUDE_DIR vmar_mlp/mlp.h REQUIRED)
+  find_library(VMAR_MLP_LIBRARY NAMES vmar_mlp REQUIRED)
+  add_library(vmar_image_mlp SHARED adapters/mlp/image_mlp.c)
+  target_include_directories(vmar_image_mlp PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/adapters/mlp>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}> PRIVATE ${VMAR_MLP_INCLUDE_DIR})
+  target_link_libraries(vmar_image_mlp PRIVATE ${VMAR_MLP_LIBRARY})
+  install(TARGETS vmar_image_mlp LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(FILES adapters/mlp/image_mlp.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/vmar_image)
+  if(BUILD_TESTING)
+    add_executable(test_image_mlp tests/stream/test_mlp.c)
+    target_link_libraries(test_image_mlp PRIVATE vmar_image_mlp)
+    add_test(NAME img_s05_mlp_projection COMMAND test_image_mlp)
+  endif()
+endif()
+if(BUILD_TESTING AND VMAR_IMAGE_BUILD_TESTS)
+  add_executable(test_image_stream tests/stream/test_stream.c)
+  target_link_libraries(test_image_stream PRIVATE vmar_image::image)
+  add_test(NAME img_s03_s04_s07_stream COMMAND test_image_stream)
+endif()
+
+option(VMAR_IMAGE_BUILD_ADTR_ADAPTER "Build optional ADTR and ML observation adapter" OFF)
+if(VMAR_IMAGE_BUILD_ADTR_ADAPTER)
+  find_path(VMAR_ADTR_INCLUDE_DIR vmar_adtr/trajectory.h REQUIRED)
+  find_path(VMAR_ML_INCLUDE_DIR vmar_ml/metrics.h REQUIRED)
+  find_library(VMAR_ADTR_LIBRARY NAMES vmar_adtr REQUIRED)
+  find_library(VMAR_ML_LIBRARY NAMES vmar_ml REQUIRED)
+  add_library(vmar_image_adtr SHARED adapters/adtr/image_adtr.c)
+  target_include_directories(vmar_image_adtr PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/adapters/adtr>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}> PRIVATE
+    ${VMAR_ADTR_INCLUDE_DIR} ${VMAR_ML_INCLUDE_DIR})
+  target_link_libraries(vmar_image_adtr PRIVATE ${VMAR_ADTR_LIBRARY} ${VMAR_ML_LIBRARY})
+  install(TARGETS vmar_image_adtr LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(FILES adapters/adtr/image_adtr.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/vmar_image)
+  if(BUILD_TESTING)
+    add_executable(test_image_adtr tests/stream/test_adtr.c)
+    target_link_libraries(test_image_adtr PRIVATE vmar_image_adtr)
+    add_test(NAME img_s06_adtr_observation COMMAND test_image_adtr)
+  endif()
+endif()
+
+option(VMAR_IMAGE_BUILD_ECOSYSTEM_TESTS "Build installed-provider integration consumer" OFF)
+if(VMAR_IMAGE_BUILD_ECOSYSTEM_TESTS AND BUILD_TESTING)
+  foreach(provider IN ITEMS signal estobs equdif identsys ctrlmov plantray numalg)
+    find_path(IMAGE_${provider}_INC vmar_${provider}/${provider}.h REQUIRED)
+    find_library(IMAGE_${provider}_LIB NAMES vmar_${provider} REQUIRED)
+    list(APPEND IMAGE_PROVIDER_INCLUDES ${IMAGE_${provider}_INC})
+    list(APPEND IMAGE_PROVIDER_LIBS ${IMAGE_${provider}_LIB})
+  endforeach()
+  add_executable(test_image_ecosystem tests/stream/test_ecosystem.c)
+  target_include_directories(test_image_ecosystem PRIVATE ${IMAGE_PROVIDER_INCLUDES})
+  target_link_libraries(test_image_ecosystem PRIVATE ${IMAGE_PROVIDER_LIBS} m)
+  add_test(NAME img_s07_s08_ecosystem_consumer COMMAND test_image_ecosystem)
+endif()

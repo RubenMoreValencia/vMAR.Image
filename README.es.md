@@ -1,3 +1,5 @@
+> **Candidata local 0.5.0 S01–S09.** Consulte [alcance y pruebas](docs/IMG_S/ALCANCE.md). El texto siguiente describe la base histórica 0.4.12.
+
 # vMAR.Image
 
 **Versión 0.4.12 — cierre funcional O.5.**  
