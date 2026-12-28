@@ -1,8 +1,10 @@
-> **Candidata local 0.5.0 S01–S09.** Consulte [alcance y pruebas](docs/IMG_S/ALCANCE.md). El texto siguiente describe la base histórica 0.4.12.
-
 # vMAR.Image
 
-**Version 0.4.12 — stable O.5 functional release.**  
+> **0.5.0-rc.1 · Integration candidate**. C boundary API, optional ADTR,
+> Python adapter and R oracle. See [integration guide](docs/INTEGRACION_FRONTERA_0_5.es.md).
+> Run `REQUIRE_R=1 CC=clang sh scripts/validate_boundary_release.sh` from the root.
+
+**Base 0.4.12 — historical O.5 release.**  
 Author: Dr. Rubén Alexander More Valencia · Scientific origin: DSNeuralRNAS (System Dynamics, Neural Regressors and Simple Architectures).
 
 [Español](README.es.md) · [Public API inventory](docs/IMG-F4_2_R2_O5_API.es.md) · [Release closure](docs/O5_RELEASE_CLOSURE.md) · [MIT license](LICENSE)

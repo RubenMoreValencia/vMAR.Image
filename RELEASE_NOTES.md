@@ -1,3 +1,15 @@
+# vMAR.Image 0.5.0-rc.1 · Candidato integrado
+
+La actualización integra políticas de frontera en C y consumidores Python/R.
+ADTR es opcional mediante VMAR_IMAGE_WITH_ADTR=ON. Se mantienen los formatos
+VMARIM01 y VMARIE01. Consulte docs/INTEGRACION_FRONTERA_0_5.es.md.
+
+Ejecute REQUIRE_R=1 CC=clang sh scripts/validate_boundary_release.sh en macOS
+antes de publicar. La política B09 permanece experimental. El resultado
+sintético E1 no valida generalización con imágenes reales.
+
+## Historial
+
 # vMAR.Image 0.4.12 — O.5 stable functional release
 
 ## Highlights

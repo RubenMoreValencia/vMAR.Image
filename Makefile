@@ -33,7 +33,7 @@ $(BUILD)/features_multi.o: src/features_multi.c include/vmar_image/multires.h | 
 $(BUILD)/png_multi.o: src/png_multi.c include/vmar_image/png_multi.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
-$(BUILD)/libvmar_image.a: $(BUILD)/features3232.o $(BUILD)/png3232.o $(BUILD)/dataset3232.o $(BUILD)/evaluation.o $(BUILD)/decision3232.o $(BUILD)/features_multi.o $(BUILD)/png_multi.o $(BUILD)/exploration.o $(BUILD)/persistence.o $(BUILD)/interpretation.o
+$(BUILD)/libvmar_image.a: $(BUILD)/features3232.o $(BUILD)/png3232.o $(BUILD)/dataset3232.o $(BUILD)/evaluation.o $(BUILD)/decision3232.o $(BUILD)/features_multi.o $(BUILD)/png_multi.o $(BUILD)/exploration.o $(BUILD)/persistence.o $(BUILD)/interpretation.o $(BUILD)/stream.o $(BUILD)/boundary_evidence.o $(BUILD)/boundary.o $(BUILD)/boundary_image.o $(BUILD)/boundary_r.o
 	ar rcs $@ $^
 
 $(PROTO_ARCHIVE):
@@ -98,4 +98,16 @@ $(BUILD)/persistence.o: src/persistence.c include/vmar_image/persistence.h | $(B
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 $(BUILD)/interpretation.o: src/interpretation.c include/vmar_image/interpretation.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+
+# Boundary and stream are part of the core; the optional ADTR adapter uses CMake.
+$(BUILD)/stream.o: src/stream.c include/vmar_image/stream.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+$(BUILD)/boundary_evidence.o: src/boundary_evidence.c include/vmar_image/boundary_evidence.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+$(BUILD)/boundary.o: src/boundary.c include/vmar_image/boundary.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+$(BUILD)/boundary_image.o: src/boundary_image.c include/vmar_image/boundary.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+$(BUILD)/boundary_r.o: src/boundary_r.c include/vmar_image/boundary.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@

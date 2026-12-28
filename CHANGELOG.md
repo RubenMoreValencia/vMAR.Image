@@ -1,8 +1,12 @@
-# 0.5.0 candidata local S01–S09
-
-Vistas RGB/BGR, resize, lotes, memoria temporal, adaptadores opcionales MLP y ADTR, consumidores de integración y validación reproducible.
-
 # Changelog
+
+## 0.5.0-rc.1 — frontera integrada (candidato)
+
+- API C de evidencia, políticas, selección, riesgo y memoria temporal.
+- Adaptador opcional ADTR, flujo visual y puente de modelo con radio asociado.
+- Consumidores Python y R, pruebas de puerta lambda y actualización revisada.
+- Formatos persistentes existentes conservados. Validación científica externa pendiente.
+
 
 ## 0.4.12 — O.5 stable functional release (2026-12-02)
 

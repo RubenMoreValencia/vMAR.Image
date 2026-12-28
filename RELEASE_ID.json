@@ -1,0 +1,26 @@
+{
+  "project": "vMAR.Image",
+  "version": "0.5.0-rc.1",
+  "cmake_version": "0.5.0",
+  "state": "integration-candidate",
+  "base_commit": "8321d4f88e1a77959ce49d54443e63109999b293",
+  "release_tag": null,
+  "source_commit": null,
+  "dependencies_lock": "dependencies/lock.json",
+  "persistence_formats": [
+    "VMARIM01",
+    "VMARIE01"
+  ],
+  "validation": {
+    "linux_image_ctest": "32/32 passed with ADTR and ML enabled",
+    "prototypes_ctest": "12/12 passed",
+    "ml_ctest": "11/11 passed",
+    "adtr_ctest": "22 passed; 2 F10 consumer tests excluded, evidence files absent",
+    "installed_c_consumer": "passed",
+    "python_boundary": "passed; 1000 random cases",
+    "python_wheel_build": "passed locally, wheel not distributed",
+    "r_oracle": "pending in this environment",
+    "macos": "pending for this candidate"
+  },
+  "scientific_scope": "Synthetic E1; B09 remains experimental. Real-image external validation pending."
+}

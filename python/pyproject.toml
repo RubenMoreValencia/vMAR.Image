@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vmar-image-boundary"
+version = "0.5.0rc1"
+description = "Experimental Python adapter for the vMAR.Image C boundary API"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools]
+py-modules = ["vmar_image_boundary"]

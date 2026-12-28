@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(vmar_boundary_consumer LANGUAGES C)
+find_package(vmar_image CONFIG REQUIRED)
+add_executable(boundary_consumer main.c)
+target_link_libraries(boundary_consumer PRIVATE vmar_image::image)

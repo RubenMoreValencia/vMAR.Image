@@ -1,8 +1,10 @@
-> **Candidata local 0.5.0 S01–S09.** Consulte [alcance y pruebas](docs/IMG_S/ALCANCE.md). El texto siguiente describe la base histórica 0.4.12.
-
 # vMAR.Image
 
-**Versión 0.4.12 — cierre funcional O.5.**  
+> **0.5.0-rc.1 · Candidato integrado**. API C de frontera, ADTR opcional,
+> adaptador Python y oráculo R. Consulte la [guía de integración](docs/INTEGRACION_FRONTERA_0_5.es.md).
+> Ejecute `REQUIRE_R=1 CC=clang sh scripts/validate_boundary_release.sh` desde la raíz.
+
+**Base 0.4.12 — cierre histórico O.5.**  
 Autor: Dr. Rubén Alexander More Valencia · Origen científico: DSNeuralRNAS (Dinámica de Sistemas, Regresores Neuronales y Arquitecturas Simples).
 
 [English](README.md) · [Inventario público de API](docs/IMG-F4_2_R2_O5_API.es.md) · [Acta de cierre](docs/O5_RELEASE_CLOSURE.md) · [Licencia MIT](LICENSE)

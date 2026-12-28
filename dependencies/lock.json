@@ -12,5 +12,12 @@
     "sha256": "97adbb755e36629c91e32ebd18e1699203f1f355362529e9dcc366f67b296b22",
     "files": 144,
     "origin": "IMG-F4.2-R2-O.5-F56 validated candidate, unchanged source snapshot"
+  },
+  "vMAR.ADTR": {
+    "version": "0.3.0",
+    "archive": "vMAR.ADTR-0.3.0.zip",
+    "sha256": "bf9c02c28bdf16c4dfd7239f74a10770e03fafd6dd3b65da9064b22f0b5da37a",
+    "files": 121,
+    "origin": "https://github.com/RubenMoreValencia/vMAR.ADTR at 0773c8c92897ca6425f024e6f1427b0bcd72433b"
   }
 }
