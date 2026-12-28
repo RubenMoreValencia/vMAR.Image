@@ -2,7 +2,7 @@
   "project": "vMAR.Image",
   "version": "0.5.0-rc.1",
   "cmake_version": "0.5.0",
-  "state": "integration-candidate",
+  "state": "functional-local-accepted",
   "base_commit": "8321d4f88e1a77959ce49d54443e63109999b293",
   "release_tag": null,
   "source_commit": null,
@@ -19,8 +19,10 @@
     "installed_c_consumer": "passed",
     "python_boundary": "passed; 1000 random cases",
     "python_wheel_build": "passed locally, wheel not distributed",
-    "r_oracle": "pending in this environment",
-    "macos": "pending for this candidate"
+    "r_oracle": "1000 C/R comparisons passed; reported local RStudio and CTest",
+    "macos": "33/33 Image CTest passed with AppleClang 17; user-reported local run",
+    "macos_r_ctest": "img_boundary_r_oracle 1/1 passed within Image CTest",
+    "acceptance_evidence": "User-shared macOS CTest and RStudio console output; no raw log archived here"
   },
   "scientific_scope": "Synthetic E1; B09 remains experimental. Real-image external validation pending."
 }
